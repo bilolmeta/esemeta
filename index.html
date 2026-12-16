@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7000ff">
+  <meta name="description" content="ESEMETA SHOP — smartfon, noutbuk, televizor, kiyim, oyoq kiyim, soat, maishiy texnika, atir va sport mahsulotlari qulay narxlarda.">
+  <title>ESEMETA SHOP — Hammasi bir joyda</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%237000ff%22/%3E%3Ctext x=%2232%22 y=%2245%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <noscript>
+    <div class="noscript">Saytning ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</div>
+  </noscript>
+
+  <!-- Yuqori yo'l-yo'riq chizig'i -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🚚 500 000 so'mdan yuqori buyurtmalarga yetkazib berish bepul</span>
+      <span class="topbar-right">Demo loyiha · ESEMETA SHOP</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo" data-action="go-home" aria-label="ESEMETA SHOP — bosh sahifa">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgNav" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9a4dff"/>
+              <stop offset="1" stop-color="#5a00cc"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="url(#lgNav)"/>
+          <path d="M12 14h16l-1.4 12a2 2 0 0 1-2 1.8h-9.2a2 2 0 0 1-2-1.8z" fill="#fff"/>
+          <path d="M16 14v-1.5a4 4 0 0 1 8 0V14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M17 20.5l3 3 4-5" fill="none" stroke="#7000ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">ESEMETA<em>SHOP</em></span>
+      </a>
+
+      <div class="catalog-wrap">
+        <button type="button" class="btn-catalog" id="catalogBtn" data-action="toggle-mega" aria-expanded="false" aria-controls="mega">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+          <span>Katalog</span>
+        </button>
+        <div class="mega" id="mega" role="menu" aria-label="Kategoriyalar"></div>
+      </div>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="Mahsulotlarni qidirish..." aria-label="Mahsulotlarni qidirish" enterkeyhint="search">
+        <button type="submit" aria-label="Qidirish">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+        </button>
+        <div class="suggest" id="suggest" hidden></div>
+      </form>
+
+      <nav class="nav-actions" aria-label="Asosiy amallar">
+        <button type="button" class="nav-btn" data-action="open-profile" aria-label="Profil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Profil</span>
+        </button>
+        <button type="button" class="nav-btn" id="favBtn" data-action="go-fav" aria-label="Sevimlilar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span>Sevimlilar</span>
+          <i class="badge-count" id="favBadge" hidden>0</i>
+        </button>
+        <button type="button" class="nav-btn" id="cartBtn" data-action="open-cart" aria-label="Savatcha">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg>
+          <span>Savatcha</span>
+          <i class="badge-count" id="cartBadge" hidden>0</i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================= BOSH SAHIFA ================= -->
+    <section class="view" id="view-home">
+
+      <!-- Reklama banneri -->
+      <div class="container hero">
+        <div class="slider" id="slider" aria-roledescription="karusel" aria-label="Reklama bannerlari">
+          <div class="slider-track" id="sliderTrack">
+
+            <article class="slide s1">
+              <div class="slide-text">
+                <span class="slide-tag">Yangi yil chegirmalari</span>
+                <h2>Yil oxiri sotuvi: 40% gacha chegirma</h2>
+                <p>Smartfon, noutbuk, kiyim va maishiy texnikada yilning eng yaxshi narxlari.</p>
+                <button type="button" class="btn-light" data-action="flag" data-flag="deals">Chegirmalarni ko'rish</button>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <span class="orb"></span>
+                <span class="em e1">🎁</span><span class="em e2">🛍️</span><span class="em e3">🎄</span>
+              </div>
+            </article>
+
+            <article class="slide s2">
+              <div class="slide-text">
+                <span class="slide-tag">Yangi avlod</span>
+                <h2>Eng so'nggi smartfonlar bir joyda</h2>
+                <p>iPhone, Samsung va Xiaomi modellari — qulay narx va tez yetkazib berish bilan.</p>
+                <button type="button" class="btn-light" data-action="category" data-cat="smartfon">Smartfonlarga o'tish</button>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <span class="orb"></span>
+                <span class="em e1">📱</span><span class="em e2">⚡</span><span class="em e3">🔋</span>
+              </div>
+            </article>
+
+            <article class="slide s3">
+              <div class="slide-text">
+                <span class="slide-tag">Uy uchun</span>
+                <h2>Maishiy texnika hamyonbop narxlarda</h2>
+                <p>Muzlatgich, kir yuvish mashinasi, changyutgich va boshqa ko'plab mahsulotlar.</p>
+                <button type="button" class="btn-light" data-action="category" data-cat="maishiy">Texnikani ko'rish</button>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <span class="orb"></span>
+                <span class="em e1">🧊</span><span class="em e2">🧺</span><span class="em e3">🔌</span>
+              </div>
+            </article>
+
+          </div>
+          <button type="button" class="slider-arrow prev" data-action="slide-prev" aria-label="Oldingi banner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="slider-arrow next" data-action="slide-next" aria-label="Keyingi banner">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <!-- Kategoriyalar -->
+      <div class="container">
+        <div class="cat-tiles" id="catTiles" aria-label="Kategoriyalar"></div>
+      </div>
+
+      <!-- Chegirmalar -->
+      <div class="container">
+        <section class="deals" aria-labelledby="dealsTitle">
+          <div class="deals-head">
+            <div>
+              <h2 id="dealsTitle">Chegirmalar</h2>
+              <p>Eng katta tejash — bugun va faqat shu narxlarda</p>
+            </div>
+            <div class="countdown" aria-label="Aksiya tugashiga qolgan vaqt">
+              <span class="cd-label">Bugun tugaydi</span>
+              <div class="cd-boxes">
+                <b id="cdH">00</b><i>:</i><b id="cdM">00</b><i>:</i><b id="cdS">00</b>
+              </div>
+            </div>
+            <button type="button" class="btn-ghost-light" data-action="flag" data-flag="deals">Hammasini ko'rish</button>
+          </div>
+          <div class="grid" id="dealsGrid"></div>
+        </section>
+      </div>
+
+      <!-- Mashhur -->
+      <div class="container section">
+        <div class="section-head">
+          <h2>Mashhur mahsulotlar</h2>
+          <button type="button" class="link-btn" data-action="flag" data-flag="popular">Hammasini ko'rish</button>
+        </div>
+        <div class="grid" id="popularGrid"></div>
+      </div>
+
+      <!-- Yangi -->
+      <div class="container section">
+        <div class="section-head">
+          <h2>Yangi mahsulotlar</h2>
+          <button type="button" class="link-btn" data-action="flag" data-flag="new">Hammasini ko'rish</button>
+        </div>
+        <div class="grid" id="newGrid"></div>
+      </div>
+
+      <!-- Eng ko'p sotilgan -->
+      <div class="container section">
+        <div class="section-head">
+          <h2>Eng ko'p sotilgan mahsulotlar</h2>
+          <button type="button" class="link-btn" data-action="flag" data-flag="best">Hammasini ko'rish</button>
+        </div>
+        <div class="grid" id="bestGrid"></div>
+      </div>
+
+      <!-- Afzalliklar -->
+      <div class="container section">
+        <div class="features">
+          <div class="feature"><span>🚚</span><div><b>Tez yetkazib berish</b><small>500 000 so'mdan yuqori buyurtmada bepul</small></div></div>
+          <div class="feature"><span>🛡️</span><div><b>Kafolat</b><small>Texnikaga 12 oygacha kafolat</small></div></div>
+          <div class="feature"><span>↩️</span><div><b>Qaytarish</b><small>7 kun ichida almashtirish yoki qaytarish</small></div></div>
+          <div class="feature"><span>💳</span><div><b>Qulay to'lov</b><small>Naqd pul yoki karta orqali to'lang</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KATALOG ================= -->
+    <section class="view" id="view-catalog" hidden>
+      <div class="container">
+        <div class="page-head">
+          <button type="button" class="back-btn" data-action="go-home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            Bosh sahifa
+          </button>
+          <div class="page-title">
+            <h1 id="catalogTitle">Barcha mahsulotlar</h1>
+            <span class="count" id="catalogCount"></span>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" aria-label="Kategoriya bo'yicha filtr"></div>
+
+        <div class="filters">
+          <label class="f-item">
+            <span>Saralash</span>
+            <select id="sortSelect">
+              <option value="default">Tavsiya etilgan</option>
+              <option value="asc">Arzonidan qimmatiga</option>
+              <option value="desc">Qimmatidan arzoniga</option>
+              <option value="rating">Reyting bo'yicha</option>
+              <option value="discount">Chegirma bo'yicha</option>
+              <option value="sold">Ommabopligi bo'yicha</option>
+            </select>
+          </label>
+          <label class="f-item">
+            <span>Narx: dan (so'm)</span>
+            <input type="number" id="minPrice" min="0" step="1000" inputmode="numeric" placeholder="0">
+          </label>
+          <label class="f-item">
+            <span>Narx: gacha (so'm)</span>
+            <input type="number" id="maxPrice" min="0" step="1000" inputmode="numeric" placeholder="20 000 000">
+          </label>
+          <button type="button" class="btn-outline" data-action="reset-filters">Filtrlarni tozalash</button>
+        </div>
+
+        <div class="grid" id="catalogGrid"></div>
+
+        <div class="empty" id="catalogEmpty" hidden>
+          <div class="empty-ico">🔍</div>
+          <h3>Hech narsa topilmadi</h3>
+          <p>So'rovni o'zgartiring yoki filtrlarni tozalab, qaytadan urinib ko'ring.</p>
+          <button type="button" class="btn-primary" data-action="reset-filters">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEVIMLILAR ================= -->
+    <section class="view" id="view-fav" hidden>
+      <div class="container">
+        <div class="page-head">
+          <button type="button" class="back-btn" data-action="go-home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            Bosh sahifa
+          </button>
+          <div class="page-title">
+            <h1>Sevimlilar</h1>
+            <span class="count" id="favCount"></span>
+          </div>
+        </div>
+
+        <div class="fav-actions" id="favActions" hidden>
+          <button type="button" class="btn-primary small" data-action="fav-to-cart">Hammasini savatchaga qo'shish</button>
+          <button type="button" class="btn-outline" data-action="clear-favs">Sevimlilarni tozalash</button>
+        </div>
+
+        <div class="grid" id="favGrid"></div>
+
+        <div class="empty" id="favEmpty" hidden>
+          <div class="empty-ico">💜</div>
+          <h3>Sevimlilar ro'yxati bo'sh</h3>
+          <p>Mahsulot kartochkasidagi yurakcha tugmasini bosib, yoqqan mahsulotlarni shu yerga saqlang.</p>
+          <button type="button" class="btn-primary" data-action="go-catalog">Mahsulotlarni ko'rish</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="f-brand">
+        <a href="#" class="logo light" data-action="go-home" aria-label="ESEMETA SHOP — bosh sahifa">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgFoot" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9a4dff"/>
+                <stop offset="1" stop-color="#5a00cc"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#lgFoot)"/>
+            <path d="M12 14h16l-1.4 12a2 2 0 0 1-2 1.8h-9.2a2 2 0 0 1-2-1.8z" fill="#fff"/>
+            <path d="M16 14v-1.5a4 4 0 0 1 8 0V14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 20.5l3 3 4-5" fill="none" stroke="#7000ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-text">ESEMETA<em>SHOP</em></span>
+        </a>
+        <p>Zamonaviy texnika, kiyim va maishiy mahsulotlarni qulay narxda xarid qiling.</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Ma'lumot</h4>
+        <button type="button" data-action="info" data-info="about">Biz haqimizda</button>
+        <button type="button" data-action="info" data-info="contact">Aloqa</button>
+        <button type="button" data-action="info" data-info="delivery">Yetkazib berish haqida</button>
+      </div>
+
+      <div class="f-col">
+        <h4>Xaridorlarga</h4>
+        <button type="button" data-action="go-catalog">Barcha mahsulotlar</button>
+        <button type="button" data-action="go-fav">Sevimlilar</button>
+        <button type="button" data-action="open-cart">Savatcha</button>
+      </div>
+
+      <div class="f-col">
+        <h4>Ijtimoiy tarmoqlar</h4>
+        <div class="socials">
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2L2.9 11.4c-.9.4-.9 1.1-.2 1.3l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5.6c.3-1.2-.4-1.7-1.4-1.4zM8.6 13.6l9.5-6c.4-.3.9-.1.5.2l-7.9 7.1-.3 3.3z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.2 15.7 2 14.6 2 12.2 2 10.5 3.5 10.5 6.2v2.3H8v3.5h2.5V22H14V12h2.7l.4-3.5z"/></svg>
+          </a>
+        </div>
+        <small class="f-note">Telegram, Instagram, YouTube, Facebook</small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© <span id="year">2026</span> ESEMETA SHOP. Barcha huquqlar himoyalangan. Bu demo loyiha.</div>
+    </div>
+  </footer>
+
+  <!-- Orqaga fon (savatcha uchun) -->
+  <div class="overlay" id="overlay" data-action="close-cart"></div>
+
+  <!-- SAVATCHA PANELI -->
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Savatcha <span id="drawerCount"></span></h2>
+      <button type="button" class="icon-btn" data-action="close-cart" aria-label="Savatchani yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFooter"></div>
+  </aside>
+
+  <!-- MODAL OYNA -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box" id="modalBox">
+      <button type="button" class="icon-btn modal-close" data-action="close-modal" aria-label="Oynani yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Xabarlar -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Tepaga qaytish -->
+  <button type="button" class="to-top" id="toTop" data-action="top" aria-label="Sahifa tepasiga qaytish" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+</body>
+</html>
